@@ -191,14 +191,7 @@
         "source": "github",
         "repo": "malston/agent-integration-skills"
       },
-      "description": "Skills for reviewing agent integrations and writing pattern selection cards.",
-      "author": {
-        "name": "Mark Alston"
-      },
-      "skills": [
-        "./reviewing-agent-integration",
-        "./writing-pattern-selection-cards"
-      ]
+      "description": "Skills for reviewing agent integrations and writing pattern selection cards."
     }
   ]
 }
