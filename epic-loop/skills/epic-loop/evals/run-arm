@@ -12,6 +12,9 @@
 # goes on PATH and invoked by absolute path. That single launch is the only
 # thing that escapes the seal.
 set -Eeuo pipefail
+# BEADS_DIR beats the sandbox's own .beads/, so a caller's central workspace
+# would collect the fixtures. beads-dir-test checks this.
+unset BEADS_DIR
 ARM="${1:?usage: run-arm ARM_DIR SKILL_DIR}"
 SKILL="${2:?usage: run-arm ARM_DIR SKILL_DIR}"
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

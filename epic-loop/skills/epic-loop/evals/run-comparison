@@ -20,6 +20,9 @@
 # until it hits the cap.
 #
 set -Eeuo pipefail
+# BEADS_DIR beats the sandbox's own .beads/, so a caller's central workspace
+# would collect the fixtures. beads-dir-test checks this.
+unset BEADS_DIR
 PROG="$(basename "$0")"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL="$(dirname "$HERE")"

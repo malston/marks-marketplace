@@ -33,6 +33,9 @@
 # for the Bash sandbox. On macOS the run refuses to start if ~/.ssh holds a
 # symlink; move the link out of ~/.ssh.
 set -Eeuo pipefail
+# BEADS_DIR beats the sandbox's own .beads/, so a caller's central workspace
+# would collect the fixtures. evals/beads-dir-test checks this.
+unset BEADS_DIR
 
 readonly PROG="${0##*/}"
 readonly PLUGIN_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

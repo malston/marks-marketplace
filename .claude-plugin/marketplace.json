@@ -27,7 +27,7 @@
       "name": "epic-loop",
       "source": "./epic-loop",
       "description": "Work every open child of a beads epic unattended: a worktree, failing test, PR, fresh-context review and merge or hold per bead.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Mark Alston"
       }
@@ -90,7 +90,7 @@
       "name": "beads-pm",
       "source": "./beads-pm",
       "description": "Product-manager side of a beads backlog: decompose a plan into an epic tree, groom beads into work a fresh agent session can finish, and audit the graph before a worker loop runs against it.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "Mark Alston"
       }
