@@ -196,6 +196,17 @@ Then check: `ls ~/.claude-acc/plugins/cache/marks-marketplace/epic-loop/1.0.0/sk
 
 Expected: `installed <kit>` for each of the seven, exit 0.
 
+- [ ] **Step 4b: Replace old marks-dev-practice copies that still carry epic-loop**
+
+An install of marks-dev-practice older than 0.10.0 still offers `/marks-dev-practice:epic-loop` beside the new plugin. List them in every config dir:
+
+```bash
+for d in $(claude-kit kits | cut -f2); do f=$d/plugins/installed_plugins.json; [ -f "$f" ] && jq -r --arg d "$d" '.plugins["marks-dev-practice@marks-marketplace"][]? | "\($d) \(.version) \(.scope) \(.projectPath // "")"' "$f"; done
+```
+
+At review time this found one beyond `~/.claude`: one kit has 0.9.1 at project scope in one project. For each line below 0.10.0, from that project folder for project scope: `CLAUDE_CONFIG_DIR=<dir> claude plugin uninstall --scope <scope> marks-dev-practice@marks-marketplace`, then `claude plugin install --scope <scope> marks-dev-practice@marks-marketplace`. The project-scope install writes the project's `.claude/settings.json`; show Mark that diff before keeping it.
+Expected: the loop prints only 0.10.0 lines.
+
 - [ ] **Step 5: Commit the kit settings in `~/.claude` (after Mark's OK)**
 
 ```bash
