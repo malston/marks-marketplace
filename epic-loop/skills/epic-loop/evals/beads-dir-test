@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# beads-dir-test -- prove the eval sandbox keeps its beads to itself when the
+# caller exports BEADS_DIR.
+#
+# bd lets BEADS_DIR win over the .beads/ in the current repo. Someone who keeps
+# every project's beads in one central workspace may export BEADS_DIR in their
+# shell, and then a sandbox that runs plain `bd init` and `bd create` would
+# write its fixtures into that central workspace. Run this after editing
+# make-sandbox, run-arm or run-comparison. It builds a decoy beads workspace,
+# points BEADS_DIR at it, builds a sandbox, and checks the decoy is untouched.
+#
+#   evals/beads-dir-test
+#
+# Needs bd, git and uv. Spends nothing. Exit status is 0 when every check passes.
+set -uo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+fail=0
+check() {
+    if [[ "$2" == "$3" ]]; then
+        printf 'PASS  %s\n' "$1"
+    else
+        printf 'FAIL  %s (expected %q, got %q)\n' "$1" "$2" "$3"
+        fail=1
+    fi
+}
+
+# count DIR: issues in the beads workspace at DIR/.beads, read with BEADS_DIR
+# so discovery cannot wander anywhere else.
+count() { BEADS_DIR="$1/.beads" bd count 2>/dev/null; }
+
+mkdir -p "$WORK/decoy"
+(cd "$WORK/decoy" && git init -q && unset BEADS_DIR \
+    && bd init --prefix decoy --non-interactive --skip-agents --skip-hooks -q >/dev/null 2>&1) \
+    || { printf 'beads-dir-test: could not build the decoy workspace\n' >&2; exit 2; }
+
+BEADS_DIR="$WORK/decoy/.beads" "$HERE/make-sandbox" "$WORK/arm" >"$WORK/make.log" 2>&1
+check "make-sandbox exit 0" "0" "$?"
+check "decoy workspace untouched" "0" "$(count "$WORK/decoy")"
+check "sandbox holds its own epic and two children" "3" "$(count "$WORK/arm/repo")"
+
+# The smoke run builds its own sandbox and drives the stubbed driver through
+# it, which runs bd again.
+BEADS_DIR="$WORK/decoy/.beads" "$HERE/run-comparison" --smoke --out "$WORK/smoke" >"$WORK/smoke.log" 2>&1
+check "run-comparison --smoke exit 0" "0" "$?"
+check "decoy workspace still untouched after the smoke run" "0" "$(count "$WORK/decoy")"
+
+printf '\n'
+if [[ "$fail" -eq 0 ]]; then printf 'ALL TESTS PASSED\n'; else printf 'SOME TESTS FAILED\n'; fi
+exit "$fail"

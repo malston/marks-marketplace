@@ -25,6 +25,10 @@ worktree, `uv sync`, pytest, both stubs, the driver's preflight and a full
 stubbed driver run through it, and tells you the harness still works without
 launching anything.
 
+The scripts here unset `BEADS_DIR`, so a sandbox keeps its beads in its own
+`.beads/` even when your shell points `BEADS_DIR` at a central workspace.
+`./beads-dir-test` checks that; it spends nothing.
+
 An installed copy of an older version makes a good baseline. Versions before
 1.0.0 shipped in marks-dev-practice, under
 `marks-marketplace/marks-dev-practice/<version>/skills/epic-loop`:

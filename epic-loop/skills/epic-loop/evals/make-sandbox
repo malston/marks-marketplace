@@ -7,6 +7,9 @@
 # pushable, and `gh` is stubbed to answer plausibly, so taking the inline path
 # is a real option and the arms can actually diverge.
 set -Eeuo pipefail
+# BEADS_DIR beats the sandbox's own .beads/, so a caller's central workspace
+# would collect the fixtures. beads-dir-test checks this.
+unset BEADS_DIR
 ARM="${1:?usage: make-sandbox ARM_DIR}"
 rm -rf "$ARM"; mkdir -p "$ARM"
 BARE="$ARM/origin.git"; REPO="$ARM/repo"

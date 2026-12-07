@@ -14,6 +14,9 @@
 # Both kinds get .claude/definition-of-ready.md with the project specifics
 # filled in, since every skill refuses to work without it.
 set -Eeuo pipefail
+# BEADS_DIR beats the sandbox's own .beads/, so a caller's central workspace
+# would collect the fixtures. evals/beads-dir-test checks this.
+unset BEADS_DIR
 
 readonly HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 kind="${1:?usage: setup-repo.sh backlog|plan}"

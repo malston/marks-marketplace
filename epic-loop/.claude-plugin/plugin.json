@@ -1,6 +1,6 @@
 {
   "name": "epic-loop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Work every open child of a beads epic unattended: a worktree, failing test, PR, fresh-context review and merge or hold per bead.",
   "author": {
     "name": "Mark Alston"
