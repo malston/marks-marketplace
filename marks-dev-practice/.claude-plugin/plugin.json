@@ -1,7 +1,7 @@
 {
   "name": "marks-dev-practice",
-  "version": "0.9.2",
-  "description": "Engineering practice: clean architecture, TDD, PR-driven TDD, unattended epic loops, subagent context scoping, code explanation.",
+  "version": "0.10.0",
+  "description": "Engineering practice: clean architecture, TDD, PR-driven TDD, subagent context scoping, code explanation.",
   "author": {
     "name": "Mark Alston"
   }

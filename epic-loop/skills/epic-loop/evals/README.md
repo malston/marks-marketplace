@@ -29,7 +29,7 @@ An installed copy of an older version makes a good baseline:
 
 ```bash
 ./run-comparison --baseline \
-  ~/.claude/plugins/cache/marks-marketplace/marks-dev-practice/0.3.0/skills/epic-loop
+  ~/.claude/plugins/cache/marks-marketplace/epic-loop/1.0.0/skills/epic-loop
 ```
 
 ## How an arm is sealed

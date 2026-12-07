@@ -17,8 +17,17 @@
     {
       "name": "marks-dev-practice",
       "source": "./marks-dev-practice",
-      "description": "Engineering practice: clean architecture, TDD, PR-driven TDD, unattended epic loops, subagent context scoping, code explanation.",
-      "version": "0.9.2",
+      "description": "Engineering practice: clean architecture, TDD, PR-driven TDD, subagent context scoping, code explanation.",
+      "version": "0.10.0",
+      "author": {
+        "name": "Mark Alston"
+      }
+    },
+    {
+      "name": "epic-loop",
+      "source": "./epic-loop",
+      "description": "Work every open child of a beads epic unattended: a worktree, failing test, PR, fresh-context review and merge or hold per bead.",
+      "version": "1.0.0",
       "author": {
         "name": "Mark Alston"
       }

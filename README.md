@@ -23,7 +23,8 @@ Note: `claude plugin update <plugin>` may report "Plugin not found" -- use unins
 ## Plugins
 
 - **marks-languages** — per-language coding standards: bash, go, python, rust, typescript
-- **marks-dev-practice** — clean-architecture, TDD, tdd-pr, epic-loop, scoping-context-for-subagents, explain-code skills; test-runner agent; dev-workflow + promptengineering commands
+- **marks-dev-practice** — clean-architecture, TDD, tdd-pr, scoping-context-for-subagents, explain-code skills; test-runner agent; dev-workflow + promptengineering commands
+- **epic-loop**: work every open child of a beads epic unattended (needs bd, gh, and pr-review-toolkit)
 - **marks-git-workflow** — commit-helper, pr-comments, pr-review-fix, session-notes, investigation-scratchpad skills; commit/create-release/make-local-issue/recovery-prompt/update-memory commands; scratchpad-nudge hook
 - **marks-writing** — the-antislop (detect/fix AI-generated prose)
 - **marks-guardrails** — safety/format hooks: block-dangerous-commands, protect-sensitive-files, format-on-save, log-bash-commands, markdown_formatter

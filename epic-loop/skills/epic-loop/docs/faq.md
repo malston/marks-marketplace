@@ -339,11 +339,11 @@ checkout and refuses to nest them.
 ### How do I try a branch against a real repository without installing it?
 
 Point `CLAUDE_CODE_PLUGIN_DIRS` at a checkout of the branch's
-`marks-dev-practice` folder and run that checkout's driver:
+`epic-loop` folder and run that checkout's driver:
 
 ```bash
-CLAUDE_CODE_PLUGIN_DIRS=~/path/to/checkout/marks-dev-practice \
-  ~/path/to/checkout/marks-dev-practice/skills/epic-loop/scripts/epic-loop <epic> --hold
+CLAUDE_CODE_PLUGIN_DIRS=~/path/to/checkout/epic-loop \
+  ~/path/to/checkout/epic-loop/skills/epic-loop/scripts/epic-loop <epic> --hold
 ```
 
 The variable loads the plugin from that folder for every `claude` process the
