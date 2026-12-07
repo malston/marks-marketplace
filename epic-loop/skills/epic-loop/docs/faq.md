@@ -60,10 +60,12 @@ skips any that do.
 
 ### Can I close the session I started it from?
 
-Yes, from 0.9.1 on. The launcher starts the driver under `nohup`, so the driver
-belongs to `launchd`, not to your session. Closing the session doesn't stop the
-run. In 0.9.0 and earlier the driver was a background job of the launching
-session, so keep that session open for runs started with those versions.
+Yes, in every epic-loop release (and in marks-dev-practice 0.9.1 and later,
+where the skill lived before). The launcher starts the driver under `nohup`, so
+the driver belongs to `launchd`, not to your session. Closing the session
+doesn't stop the run. In marks-dev-practice 0.9.0 and earlier the driver was a
+background job of the launching session, so keep that session open for runs
+started with those versions.
 
 ### How do I know when it's finished?
 

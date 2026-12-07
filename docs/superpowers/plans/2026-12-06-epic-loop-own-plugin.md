@@ -1,14 +1,14 @@
-# Epic loop as its own plugin, in every kit: Implementation Plan
+# Epic loop as its own plugin, in every kit but acc: Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Move `/epic-loop` out of `marks-dev-practice` into its own plugin, `epic-loop@marks-marketplace`, and enable it with `pr-review-toolkit` in `~/.claude` and every claude-kit kit.
+**Goal:** Move `/epic-loop` out of `marks-dev-practice` into its own plugin, `epic-loop@marks-marketplace`, and enable it with `pr-review-toolkit` in `~/.claude` and every claude-kit kit except acc, which stays bare.
 
 **Architecture:** A pure move inside marks-marketplace (no behaviour change), then a small script in the kits folder that enables a plugin across every kit in `kits.conf`, run once for the two plugins. This is part 1 of 2; Rex mode (`2026-12-06-epic-loop-rex-mode.md`) builds on the moved paths.
 
 **Tech Stack:** bash, jq, git, gh, Claude Code plugin marketplace (`.claude-plugin/marketplace.json`, `plugin.json`), claude-kit.
 
-**Spec:** `docs/superpowers/specs/2026-12-06-epic-loop-rex-mode-design.md`, section "Its own plugin, in every kit" and "Order of work".
+**Spec:** `docs/superpowers/specs/2026-12-06-epic-loop-rex-mode-design.md`, section "Its own plugin, in every kit but acc" and "Order of work".
 
 ## Global Constraints
 
@@ -45,7 +45,7 @@
 - [ ] **Step 1: List every reference to the old location**
 
 Run: `git grep -n -e 'marks-dev-practice/skills/epic-loop' -e 'marks-dev-practice.*epic' -e 'epic-loop.*marks-dev-practice'`
-Expected: a short list (at least `README.md`, `marketplace.json`, `plugin.json`, the evals README baseline path). Keep it; step 6 checks it is empty.
+Expected: a short list (`README.md`, the skill's `docs/faq.md`, the evals README baseline path; grep works line by line, so the manifests' description lines do not match). Keep it; step 6 checks it is empty.
 
 - [ ] **Step 2: Create a branch and move the folder**
 
@@ -122,7 +122,9 @@ Merge only when Mark says to.
   - Exit 0 when every listed kit was updated or skipped as missing; 1 if any install failed.
   - `--help` says when to use it: adding a plugin every kit should have, and after creating a new kit.
 
-- [ ] **Step 0: Find out by hand what a kit needs to install a plugin**
+- [x] **Step 0: Find out by hand what a kit needs to install a plugin**
+
+Done 2026-12-06 on acc with `marks-writing`, then undone; acc stays bare, so never repeat it there. The finding: `marketplace add` is needed before install. What the step said:
 
 On `acc` (which knows no marketplaces): add only the `extraKnownMarketplaces` entry and the `enabledPlugins` key to `~/.claude/kits/acc/settings.json`, then run `CLAUDE_CONFIG_DIR=~/.claude-acc claude plugin install epic-loop@marks-marketplace`. If it fails because the marketplace is unknown, run `CLAUDE_CONFIG_DIR=~/.claude-acc claude plugin marketplace add malston/marks-marketplace` first and retry. Write down which worked. The script's install step runs exactly that sequence (with a `marketplace add` call when needed, which the test's stub records). This needs Task 1 merged; until then, try it with a plugin already in the marketplace, such as `marks-writing`, and undo the change afterwards.
 
@@ -161,7 +163,7 @@ git -C ~/.claude add kits/bin/kits-enable-plugin kits/bin/kits-enable-plugin-tes
 git -C ~/.claude commit -m "kits: add kits-enable-plugin to enable one plugin in every kit"
 ```
 
-### Task 3: Roll out to `~/.claude` and every kit
+### Task 3: Roll out to `~/.claude` and every kit but acc
 
 Runs after Task 1's PR has merged.
 
@@ -189,7 +191,7 @@ Expected: six kits listed, none skipped, acc not listed. Before the second comma
 
 - [ ] **Step 3: Run it on one kit first**
 
-Run both commands with `--kit gc` (like acc before, it has no `enabledPlugins` key yet). If either fails, stop and bring the error to Mark.
+Run both commands with `--kit gc` (it has no `enabledPlugins` key yet). If either fails, stop and bring the error to Mark.
 Then check: `ls ~/.claude-gc/plugins/cache/marks-marketplace/epic-loop/1.0.0/skills/epic-loop/SKILL.md` exists, and `jq '.enabledPlugins' ~/.claude/kits/gc/settings.json` shows both keys `true`.
 
 - [ ] **Step 4: Run it on every kit**

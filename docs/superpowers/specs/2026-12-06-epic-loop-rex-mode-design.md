@@ -14,7 +14,7 @@ This replaces an earlier project-specific setup: separate advisor, builder and c
 2. Mark can type into the steering session, or any bead session, at any point, and the message reaches that session.
 3. Mark picks where bead sessions open: a pane beside the steering session (default), a tab in the steering session's Rex session, or a separate Rex session.
 4. Outside Rex, `/epic-loop` behaves exactly as it does today.
-5. `/epic-loop` is available in every claude-kit kit, as its own plugin.
+5. `/epic-loop` is available in every claude-kit kit except acc, which stays bare, as its own plugin.
 
 ## Non-goals
 
@@ -173,11 +173,11 @@ The "Working the run" half of `SKILL.md` gets this as a short "If you have lost 
 
 Panes come back as shells. Mark types `claude --resume <SID>` in the `epic-<epic>` session (the banner and the epic's notes both give the id). The goal survives a resumed session. The steering session's step 1 then finds a claimed bead with an `epic-loop session:` note and no live pane, and reopens that bead's session with `claude --resume BSID`.
 
-### Its own plugin, in every kit
+### Its own plugin, in every kit but acc
 
 Mark's decision (2026-12-06): `/epic-loop` moves out of `marks-dev-practice` into its own plugin, `epic-loop`, in marks-marketplace, so every claude-kit kit can enable it without taking the rest of `marks-dev-practice`.
 
-1. `marks-dev-practice/skills/epic-loop/` moves to `epic-loop/skills/epic-loop/` with its own `.claude-plugin/plugin.json`, and gets an entry in `.claude-plugin/marketplace.json`. `marks-dev-practice` drops it and its description stops mentioning epic loops; both plugins get a version bump.
+1. `marks-dev-practice/skills/epic-loop/` moves to `epic-loop/skills/epic-loop/` with its own `.claude-plugin/plugin.json`, and gets an entry in `.claude-plugin/marketplace.json`. `marks-dev-practice` drops it and its description stops mentioning epic loops; `marks-dev-practice` goes to 0.10.0 and `epic-loop` starts at 1.0.0.
 2. `~/.claude/settings.json` and every kit's `settings.json` under `~/.claude/kits/` except acc enable `epic-loop@marks-marketplace` and `pr-review-toolkit@claude-plugins-official` (the second review runs `/pr-review-toolkit:review-pr`). A kit that lacks `marks-marketplace` in `extraKnownMarketplaces` gets it added. Today none of the seven kits (acc, addy, ecc, gc, matt, workshop, wsh) enables either plugin; only matt knows marks-marketplace. Mark's decision (2026-12-06): acc stays bare on purpose (no plugins, global CLAUDE.md excluded) and gets neither plugin.
 3. Each kit's install is run once with `CLAUDE_CONFIG_DIR=<kit dir> claude plugin install ...`, and checked by starting the kit and confirming `/epic-loop` is listed.
 4. `~/.claude/kits/` gets a short note (where the kits are documented) that a new kit enables these two plugins, unless it is meant to stay bare like acc.
@@ -203,7 +203,7 @@ If any fails, stop and bring it back to Mark before going further.
 
 Two independent projects share this doc. Do them in this order, each as its own PR:
 
-1. **The plugin move and the kit rollout** ("Its own plugin, in every kit"). A pure move with no behaviour change, so its diff reads as a rename.
+1. **The plugin move and the kit rollout** ("Its own plugin, in every kit but acc"). A pure move with no behaviour change, so its diff reads as a rename.
 2. **Rex mode**, starting with the probes under "Verify before building".
 
 ## Tests

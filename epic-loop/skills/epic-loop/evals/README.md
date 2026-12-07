@@ -25,11 +25,13 @@ worktree, `uv sync`, pytest, both stubs, the driver's preflight and a full
 stubbed driver run through it, and tells you the harness still works without
 launching anything.
 
-An installed copy of an older version makes a good baseline:
+An installed copy of an older version makes a good baseline. Versions before
+1.0.0 shipped in marks-dev-practice, under
+`marks-marketplace/marks-dev-practice/<version>/skills/epic-loop`:
 
 ```bash
 ./run-comparison --baseline \
-  ~/.claude/plugins/cache/marks-marketplace/epic-loop/1.0.0/skills/epic-loop
+  ~/.claude/plugins/cache/marks-marketplace/epic-loop/<version>/skills/epic-loop
 ```
 
 ## How an arm is sealed
