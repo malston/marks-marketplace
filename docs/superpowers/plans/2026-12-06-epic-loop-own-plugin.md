@@ -17,8 +17,8 @@
 - No em dashes in any text written.
 - The move changes no behaviour: every file under `skills/epic-loop/` keeps its content except paths that name the old plugin.
 - New plugin name `epic-loop`, version `1.0.0`. `marks-dev-practice` goes from `0.9.2` to `0.10.0`.
-- Plugins to enable in every kit: `epic-loop@marks-marketplace` and `pr-review-toolkit@claude-plugins-official`.
-- Kits: every non-`~/.claude` kit in `~/.claude/kits/kits.conf` (today acc, addy, ecc, gc, matt, workshop, wsh). Edit the versioned files in `~/.claude/kits/<kit>/settings.json`; never edit through a config dir's link by another path.
+- Plugins to enable in every kit except acc: `epic-loop@marks-marketplace` and `pr-review-toolkit@claude-plugins-official`.
+- Kits: every non-`~/.claude` kit in `~/.claude/kits/kits.conf` except acc (today addy, ecc, gc, matt, workshop, wsh). acc stays bare on purpose (Mark, 2026-12-06): no plugins, global CLAUDE.md excluded. The script has no exclude option, so pass `--kit` once for each of the six. Edit the versioned files in `~/.claude/kits/<kit>/settings.json`; never edit through a config dir's link by another path.
 
 ## Review Focus
 
@@ -166,7 +166,7 @@ git -C ~/.claude commit -m "kits: add kits-enable-plugin to enable one plugin in
 Runs after Task 1's PR has merged.
 
 **Files:**
-- Modify: `~/.claude/kits/{acc,addy,ecc,gc,matt,workshop,wsh}/settings.json` (by the script)
+- Modify: `~/.claude/kits/{addy,ecc,gc,matt,workshop,wsh}/settings.json` (by the script; acc stays bare)
 - Modify: `~/.claude/settings.json` only if a plugin key is missing
 
 **Interfaces:**
@@ -184,17 +184,18 @@ The README says `claude plugin update` can report "Plugin not found", hence unin
 
 - [ ] **Step 2: Dry-run the rollout**
 
-Run: `~/.claude/kits/bin/kits-enable-plugin --dry-run epic-loop@marks-marketplace malston/marks-marketplace` and the same for `pr-review-toolkit@claude-plugins-official anthropics/claude-plugins-official`.
-Expected: seven kits listed, none skipped. Before the second command, check the repo name of `claude-plugins-official` in `~/.claude/settings.json` under `extraKnownMarketplaces`, or in Claude Code's docs. Use what you find, not the guess here.
+Run: `~/.claude/kits/bin/kits-enable-plugin --dry-run --kit addy --kit ecc --kit gc --kit matt --kit workshop --kit wsh epic-loop@marks-marketplace malston/marks-marketplace` and the same for `pr-review-toolkit@claude-plugins-official anthropics/claude-plugins-official`.
+Expected: six kits listed, none skipped, acc not listed. Before the second command, check the repo name of `claude-plugins-official` in `~/.claude/settings.json` under `extraKnownMarketplaces`, or in Claude Code's docs. Use what you find, not the guess here.
 
 - [ ] **Step 3: Run it on one kit first**
 
-Run both commands with `--kit acc`. If either fails, stop and bring the error to Mark.
-Then check: `ls ~/.claude-acc/plugins/cache/marks-marketplace/epic-loop/1.0.0/skills/epic-loop/SKILL.md` exists, and `jq '.enabledPlugins' ~/.claude/kits/acc/settings.json` shows both keys `true`.
+Run both commands with `--kit gc` (like acc before, it has no `enabledPlugins` key yet). If either fails, stop and bring the error to Mark.
+Then check: `ls ~/.claude-gc/plugins/cache/marks-marketplace/epic-loop/1.0.0/skills/epic-loop/SKILL.md` exists, and `jq '.enabledPlugins' ~/.claude/kits/gc/settings.json` shows both keys `true`.
 
 - [ ] **Step 4: Run it on every kit**
 
-Expected: `installed <kit>` for each of the seven, exit 0.
+Run both commands with `--kit addy --kit ecc --kit gc --kit matt --kit workshop --kit wsh`.
+Expected: `installed <kit>` for each of the six, exit 0, and `~/.claude/kits/acc/settings.json` unchanged.
 
 - [ ] **Step 4b: Replace old marks-dev-practice copies that still carry epic-loop**
 
@@ -211,14 +212,14 @@ Expected: the loop prints only 0.10.0 lines.
 
 ```bash
 git -C ~/.claude add kits/*/settings.json
-git -C ~/.claude commit -m "kits: enable epic-loop and pr-review-toolkit in every kit"
+git -C ~/.claude commit -m "kits: enable epic-loop and pr-review-toolkit in every kit but acc"
 ```
 
 ### Task 4: Point the docs at the new plugin
 
 **Files:**
 - Modify: `~/code/coderay/docs/epic-loop.md` (the sentence "The skill ships in the `marks-dev-practice` plugin")
-- Modify: `~/.claude/kits/kits.conf` header comment (one line: "A new kit: run `bin/kits-enable-plugin` for epic-loop@marks-marketplace and pr-review-toolkit@claude-plugins-official.")
+- Modify: `~/.claude/kits/kits.conf` header comment (one line: "A new kit: run `bin/kits-enable-plugin` for epic-loop@marks-marketplace and pr-review-toolkit@claude-plugins-official, unless the kit is meant to stay bare like acc.")
 
 - [ ] **Step 1: Edit coderay's doc on a branch in a coderay worktree**, never in coderay's main checkout. Change the plugin name to `epic-loop`. Run `make spelling` there; expected clean.
 - [ ] **Step 2: Commit and PR coderay (after Mark's OK)**, message "docs: epic-loop now ships in its own plugin".

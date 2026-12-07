@@ -178,9 +178,9 @@ Panes come back as shells. Mark types `claude --resume <SID>` in the `epic-<epic
 Mark's decision (2026-12-06): `/epic-loop` moves out of `marks-dev-practice` into its own plugin, `epic-loop`, in marks-marketplace, so every claude-kit kit can enable it without taking the rest of `marks-dev-practice`.
 
 1. `marks-dev-practice/skills/epic-loop/` moves to `epic-loop/skills/epic-loop/` with its own `.claude-plugin/plugin.json`, and gets an entry in `.claude-plugin/marketplace.json`. `marks-dev-practice` drops it and its description stops mentioning epic loops; both plugins get a version bump.
-2. `~/.claude/settings.json` and every kit's `settings.json` under `~/.claude/kits/` enable `epic-loop@marks-marketplace` and `pr-review-toolkit@claude-plugins-official` (the second review runs `/pr-review-toolkit:review-pr`). A kit that lacks `marks-marketplace` in `extraKnownMarketplaces` gets it added. Today none of the seven kits (acc, addy, ecc, gc, matt, workshop, wsh) enables either plugin; only matt knows marks-marketplace.
+2. `~/.claude/settings.json` and every kit's `settings.json` under `~/.claude/kits/` except acc enable `epic-loop@marks-marketplace` and `pr-review-toolkit@claude-plugins-official` (the second review runs `/pr-review-toolkit:review-pr`). A kit that lacks `marks-marketplace` in `extraKnownMarketplaces` gets it added. Today none of the seven kits (acc, addy, ecc, gc, matt, workshop, wsh) enables either plugin; only matt knows marks-marketplace. Mark's decision (2026-12-06): acc stays bare on purpose (no plugins, global CLAUDE.md excluded) and gets neither plugin.
 3. Each kit's install is run once with `CLAUDE_CONFIG_DIR=<kit dir> claude plugin install ...`, and checked by starting the kit and confirming `/epic-loop` is listed.
-4. `~/.claude/kits/` gets a short note (where the kits are documented) that a new kit enables these two plugins.
+4. `~/.claude/kits/` gets a short note (where the kits are documented) that a new kit enables these two plugins, unless it is meant to stay bare like acc.
 5. Coderay's `docs/epic-loop.md` says the skill ships in the `epic-loop` plugin instead of `marks-dev-practice`.
 
 ## Verify before building
