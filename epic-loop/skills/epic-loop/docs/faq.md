@@ -60,10 +60,12 @@ skips any that do.
 
 ### Can I close the session I started it from?
 
-Yes, from 0.9.1 on. The launcher starts the driver under `nohup`, so the driver
-belongs to `launchd`, not to your session. Closing the session doesn't stop the
-run. In 0.9.0 and earlier the driver was a background job of the launching
-session, so keep that session open for runs started with those versions.
+Yes, in every epic-loop release (and in marks-dev-practice 0.9.1 and later,
+where the skill lived before). The launcher starts the driver under `nohup`, so
+the driver belongs to `launchd`, not to your session. Closing the session
+doesn't stop the run. In marks-dev-practice 0.9.0 and earlier the driver was a
+background job of the launching session, so keep that session open for runs
+started with those versions.
 
 ### How do I know when it's finished?
 
@@ -339,11 +341,11 @@ checkout and refuses to nest them.
 ### How do I try a branch against a real repository without installing it?
 
 Point `CLAUDE_CODE_PLUGIN_DIRS` at a checkout of the branch's
-`marks-dev-practice` folder and run that checkout's driver:
+`epic-loop` folder and run that checkout's driver:
 
 ```bash
-CLAUDE_CODE_PLUGIN_DIRS=~/path/to/checkout/marks-dev-practice \
-  ~/path/to/checkout/marks-dev-practice/skills/epic-loop/scripts/epic-loop <epic> --hold
+CLAUDE_CODE_PLUGIN_DIRS=~/path/to/checkout/epic-loop \
+  ~/path/to/checkout/epic-loop/skills/epic-loop/scripts/epic-loop <epic> --hold
 ```
 
 The variable loads the plugin from that folder for every `claude` process the
